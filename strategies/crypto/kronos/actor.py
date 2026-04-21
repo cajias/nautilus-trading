@@ -46,7 +46,6 @@ from nautilus_trader.common.actor import Actor
 from nautilus_trader.config import ActorConfig
 from nautilus_trader.model.data import Bar, BarType, DataType
 from nautilus_trader.model.identifiers import InstrumentId
-
 from strategies.crypto.kronos.data import KronosSignal
 
 # ---------------------------------------------------------------------------
@@ -324,7 +323,8 @@ class KronosActor(Actor):
         max_context = self._max_context
 
         try:
-            from model import Kronos, KronosPredictor, KronosTokenizer  # type: ignore[import]
+            from model import (Kronos, KronosPredictor,  # type: ignore[import]
+                               KronosTokenizer)
 
             self.log.info(f"Loading Kronos tokenizer from {tokenizer_id} ...")
             tokenizer = KronosTokenizer.from_pretrained(tokenizer_id)

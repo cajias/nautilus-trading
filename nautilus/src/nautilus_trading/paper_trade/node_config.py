@@ -16,23 +16,17 @@ import sys
 from decimal import ROUND_FLOOR, Decimal
 from typing import Any
 
-from nautilus_trader.adapters.binance import (
-    BINANCE,
-    BinanceInstrumentProviderConfig,
-    BinanceLiveDataClientFactory,
-    BinanceLiveExecClientFactory,
-)
-from nautilus_trader.adapters.binance.common.enums import BinanceAccountType, BinanceEnvironment
-from nautilus_trader.adapters.binance.config import (
-    BinanceDataClientConfig,
-    BinanceExecClientConfig,
-    BinanceKeyType,
-)
-from nautilus_trader.config import (
-    ImportableStrategyConfig,
-    LoggingConfig,
-    TradingNodeConfig,
-)
+from nautilus_trader.adapters.binance import (BINANCE,
+                                              BinanceInstrumentProviderConfig,
+                                              BinanceLiveDataClientFactory,
+                                              BinanceLiveExecClientFactory)
+from nautilus_trader.adapters.binance.common.enums import (BinanceAccountType,
+                                                           BinanceEnvironment)
+from nautilus_trader.adapters.binance.config import (BinanceDataClientConfig,
+                                                     BinanceExecClientConfig,
+                                                     BinanceKeyType)
+from nautilus_trader.config import (ImportableStrategyConfig, LoggingConfig,
+                                    TradingNodeConfig)
 from nautilus_trader.live.node import TradingNode
 from nautilus_trader.model.identifiers import InstrumentId
 from nautilus_trader.model.objects import Price

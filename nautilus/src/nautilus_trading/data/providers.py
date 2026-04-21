@@ -10,14 +10,17 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 
-from nautilus_trader.model.data import Bar, BarSpecification, BarType, QuoteTick
-from nautilus_trader.model.enums import AggregationSource, BarAggregation, CurrencyType, PriceType
+from nautilus_trader.model.data import (Bar, BarSpecification, BarType,
+                                        QuoteTick)
+from nautilus_trader.model.enums import (AggregationSource, BarAggregation,
+                                         CurrencyType, PriceType)
 from nautilus_trader.model.identifiers import InstrumentId, Symbol, Venue
 from nautilus_trader.model.instruments import CurrencyPair
 from nautilus_trader.model.objects import Currency, Money, Price, Quantity
 from nautilus_trader.persistence.catalog import ParquetDataCatalog
 from nautilus_trader.persistence.wranglers import QuoteTickDataWrangler
-from nautilus_trader.test_kit.providers import CSVTickDataLoader, TestInstrumentProvider
+from nautilus_trader.test_kit.providers import (CSVTickDataLoader,
+                                                TestInstrumentProvider)
 
 
 class DataProvider(ABC):

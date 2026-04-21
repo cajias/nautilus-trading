@@ -13,13 +13,8 @@ from nautilus_trader.backtest.node import BacktestVenueConfig
 from nautilus_trader.config import LoggingConfig
 from nautilus_trader.model.currencies import BNB, BTC, ETH, SOL, USDT, Currency
 from nautilus_trader.model.data import BarSpecification, BarType
-from nautilus_trader.model.enums import (
-    AccountType,
-    AggregationSource,
-    BarAggregation,
-    OmsType,
-    PriceType,
-)
+from nautilus_trader.model.enums import (AccountType, AggregationSource,
+                                         BarAggregation, OmsType, PriceType)
 from nautilus_trader.model.identifiers import InstrumentId, Symbol, Venue
 from nautilus_trader.model.instruments import CurrencyPair
 from nautilus_trader.model.objects import Money, Price, Quantity

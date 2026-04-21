@@ -51,23 +51,22 @@ _REPO_ROOT = str(Path(__file__).resolve().parents[4])
 if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 
-from nautilus_trader.adapters.binance import (
-    BINANCE,
-    BinanceDataClientConfig,
-    BinanceExecClientConfig,
-    BinanceLiveDataClientFactory,
-    BinanceLiveExecClientFactory,
-)
-from nautilus_trader.adapters.binance.common.enums import BinanceAccountType, BinanceEnvironment
+from nautilus_trader.adapters.binance import (BINANCE, BinanceDataClientConfig,
+                                              BinanceExecClientConfig,
+                                              BinanceLiveDataClientFactory,
+                                              BinanceLiveExecClientFactory)
+from nautilus_trader.adapters.binance.common.enums import (BinanceAccountType,
+                                                           BinanceEnvironment)
 from nautilus_trader.config import LoggingConfig
 from nautilus_trader.live.config import TradingNodeConfig
 from nautilus_trader.live.node import TradingNode
 from nautilus_trader.model.data import BarSpecification, BarType
-from nautilus_trader.model.enums import AggregationSource, BarAggregation, PriceType
+from nautilus_trader.model.enums import (AggregationSource, BarAggregation,
+                                         PriceType)
 from nautilus_trader.model.identifiers import InstrumentId, Symbol, Venue
-
 from strategies.crypto.kronos.actor import KronosActor, KronosActorConfig
-from strategies.crypto.kronos.strategy import KronosStrategy, KronosStrategyConfig
+from strategies.crypto.kronos.strategy import (KronosStrategy,
+                                               KronosStrategyConfig)
 
 # ---------------------------------------------------------------------------
 # Configuration from environment

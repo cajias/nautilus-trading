@@ -40,12 +40,10 @@ def build_backtest_config(
     override arbitrary keys for any strategy type.
     """
     # Lazy imports so `import nautilus_trading.backtest.runner` stays cheap at collection time.
-    from nautilus_trader.backtest.node import (
-        BacktestDataConfig,
-        BacktestEngineConfig,
-        BacktestRunConfig,
-        BacktestVenueConfig,
-    )
+    from nautilus_trader.backtest.node import (BacktestDataConfig,
+                                               BacktestEngineConfig,
+                                               BacktestRunConfig,
+                                               BacktestVenueConfig)
     from nautilus_trader.config import ImportableStrategyConfig, LoggingConfig
 
     instruments = catalog.instruments()

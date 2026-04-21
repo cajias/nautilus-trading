@@ -17,24 +17,21 @@ Key features:
 from decimal import Decimal
 
 from nautilus_trader.config import PositiveInt, StrategyConfig
-from nautilus_trader.indicators import AverageTrueRange, ExponentialMovingAverage
+from nautilus_trader.indicators import (AverageTrueRange,
+                                        ExponentialMovingAverage)
 from nautilus_trader.model.data import Bar, BarType
 from nautilus_trader.model.enums import OrderSide, TimeInForce
 from nautilus_trader.model.events import OrderFilled
 from nautilus_trader.model.identifiers import InstrumentId
 from nautilus_trader.model.instruments import Instrument
 from nautilus_trader.trading.strategy import Strategy
+from strategies.crypto._grid_math import (compute_atr_adjusted_step,
+                                          compute_calibration_coverage)
+from strategies.crypto._grid_math import compute_kelly_size as _kelly_size
+from strategies.crypto._grid_math import compute_uniform_grid_levels
+from strategies.crypto.risk_guard import RiskGuard
 
 from nautilus_trading.paper_trade.node_config import round_to_tick
-from strategies.crypto._grid_math import (
-    compute_atr_adjusted_step,
-    compute_calibration_coverage,
-    compute_uniform_grid_levels,
-)
-from strategies.crypto._grid_math import (
-    compute_kelly_size as _kelly_size,
-)
-from strategies.crypto.risk_guard import RiskGuard
 
 
 class TimesFMGridConfig(StrategyConfig, frozen=True):

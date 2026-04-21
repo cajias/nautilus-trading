@@ -18,7 +18,6 @@ from nautilus_trader.model.enums import OrderSide, TimeInForce
 from nautilus_trader.model.identifiers import InstrumentId
 from nautilus_trader.model.instruments import Instrument
 from nautilus_trader.trading.strategy import Strategy
-
 from strategies.crypto.risk_guard import RiskGuard
 from strategies.crypto.rvs_data import RVSSignal
 

@@ -7,7 +7,8 @@ from typing import Annotated
 
 import typer
 
-from nautilus_trading.cli._common import _ensure_project_root_on_path, _resolve_strategy_paths
+from nautilus_trading.cli._common import (_ensure_project_root_on_path,
+                                          _resolve_strategy_paths)
 
 
 def backtest(
@@ -74,7 +75,8 @@ def backtest(
 ) -> None:
     """Run a strategy backtest on historical data."""
     # Lazy imports so `import nautilus_trading.cli` stays cheap at test-collection time.
-    from nautilus_trading.backtest.runner import build_backtest_config, print_results, run_backtest
+    from nautilus_trading.backtest.runner import (build_backtest_config,
+                                                  print_results, run_backtest)
     from nautilus_trading.data.download import ensure_catalog
 
     _ensure_project_root_on_path()

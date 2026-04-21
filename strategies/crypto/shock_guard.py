@@ -21,13 +21,13 @@ from collections import deque
 from decimal import Decimal
 
 from nautilus_trader.config import PositiveInt, StrategyConfig
-from nautilus_trader.indicators import AverageTrueRange, ExponentialMovingAverage
+from nautilus_trader.indicators import (AverageTrueRange,
+                                        ExponentialMovingAverage)
 from nautilus_trader.model.data import Bar, BarType
 from nautilus_trader.model.enums import OrderSide, TimeInForce
 from nautilus_trader.model.identifiers import InstrumentId
 from nautilus_trader.model.instruments import Instrument
 from nautilus_trader.trading.strategy import Strategy
-
 from strategies.crypto.risk_guard import RiskGuard
 
 

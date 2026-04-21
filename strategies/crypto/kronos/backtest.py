@@ -14,17 +14,16 @@ if _REPO_ROOT not in sys.path:
 from nautilus_trader.backtest.engine import BacktestEngine
 from nautilus_trader.model.identifiers import Venue
 from nautilus_trader.model.objects import Money
-
-from nautilus_trading.backtest.runner_base import BacktestRunner
 from strategies.crypto.kronos._fetch_binance import fetch_bars_from_binance
 from strategies.crypto.kronos.actor import KronosActor, KronosActorConfig
-from strategies.crypto.kronos.backtest_config import (
-    build_bar_type,
-    build_engine_config,
-    build_instrument,
-    build_venue_spec,
-)
-from strategies.crypto.kronos.strategy import KronosStrategy, KronosStrategyConfig
+from strategies.crypto.kronos.backtest_config import (build_bar_type,
+                                                      build_engine_config,
+                                                      build_instrument,
+                                                      build_venue_spec)
+from strategies.crypto.kronos.strategy import (KronosStrategy,
+                                               KronosStrategyConfig)
+
+from nautilus_trading.backtest.runner_base import BacktestRunner
 
 
 class KronosBacktestRunner(BacktestRunner):
