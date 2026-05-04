@@ -1,6 +1,8 @@
 # Sub-project A — Core + Crypto Strategies Redesign — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **Status — SHIPPED 2026-04-21.** All 8 plan PRs merged via GH #11, #12, #13, #14, #15, #16, #17, #18 (plus #19 as the pr8.5 hygiene sweep). This document is preserved as a historical record of the architectural rationale and task sequencing used during the refactor. For the final design, see `docs/superpowers/specs/2026-04-17-subproject-a-design.md`. For sub-project sequencing, see `docs/superpowers/roadmap.md`.
+
+> **For agentic workers (historical):** Sub-project A is complete; do not re-run this plan. The guidance below describes how this plan was executed — useful as a template for sub-project C's plan. REQUIRED SUB-SKILL at the time: superpowers:subagent-driven-development or superpowers:executing-plans. Steps use checkbox (`- [ ]` → `- [x]`) syntax for tracking.
 
 **Goal:** Consolidate `nautilus/` core package and `strategies/crypto/` under Option-2 Protocol-based architecture (`StrategyConfigBuilder` + `BacktestRunner` base), test-first, delivered as 8 revertable PRs that each keep the tree green.
 
@@ -12,7 +14,7 @@
 
 **Branch convention.** One branch per PR, named `subproject-a/pr<N>-<slug>` (e.g. `subproject-a/pr1-test-harness`). Each PR rebases on top of the previous merged PR's branch (or `main` for PR 1). Every PR ends with the tree green: `make lint && make test-unit`.
 
-**Global commands.** Unless noted, all shell commands run from the repo root `/Users/rc/Projects/workspace/nautilus-trading/.claude/worktrees/dreamy-prancing-glade/`. Pytest runs from the `nautilus/` directory via `cd nautilus && uv run pytest …` because that is where `pyproject.toml` + `.venv` live.
+**Global commands (historical).** During execution, shell commands ran from the `dreamy-prancing-glade` worktree (`.claude/worktrees/dreamy-prancing-glade/`). That worktree may or may not still exist — for any post-hoc reference, the canonical repo root is `/Users/rc/Projects/workspace/nautilus-trading/`. Pytest was (and still is) run from the `nautilus/` directory via `cd nautilus && uv run python -m pytest …` because that is where `pyproject.toml` + `.venv` live.
 
 ---
 
@@ -460,7 +462,7 @@ cd nautilus && uv run pytest tests/test_fixture_catalog.py -v
 
 Expected: both tests pass.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add nautilus/tests/conftest.py nautilus/tests/conftest_subproject_a.py nautilus/tests/test_fixture_catalog.py
@@ -725,7 +727,7 @@ git commit -m "test: characterization tests for build_backtest_config branches +
 **Files:**
 - Create: `nautilus/tests/test_cli_live.py`
 
-- [ ] **Step 1: Write the tests — one per strategy branch plus the flat-error cases**
+- [x] **Step 1: Write the tests — one per strategy branch plus the flat-error cases**
 
 ```python
 """Characterization tests for nautilus_trading.cli.live.
@@ -887,7 +889,7 @@ def test_live_hybrid_sma_skips_trade_size_and_decimalizes(cli_runner, nt_app, ca
     assert "stop_fast" in cfg and isinstance(cfg["stop_fast"], str)  # Decimal-as-string
 ```
 
-- [ ] **Step 2: Run and confirm pass**
+- [x] **Step 2: Run and confirm pass**
 
 ```bash
 cd nautilus && uv run pytest tests/test_cli_live.py -v
@@ -895,7 +897,7 @@ cd nautilus && uv run pytest tests/test_cli_live.py -v
 
 Expected: 6 PASSED.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add nautilus/tests/test_cli_live.py
@@ -907,7 +909,7 @@ git commit -m "test: characterization tests for cli.live per-strategy config bra
 **Files:**
 - Create: `nautilus/tests/test_cli_strategies.py`
 
-- [ ] **Step 1: Read the current command**
+- [x] **Step 1: Read the current command**
 
 ```bash
 cat nautilus/src/nautilus_trading/cli/strategies.py | head -60
@@ -915,7 +917,7 @@ cat nautilus/src/nautilus_trading/cli/strategies.py | head -60
 
 Identify the listing format (table, plain list, etc.).
 
-- [ ] **Step 2: Write tests that assert observable output**
+- [x] **Step 2: Write tests that assert observable output**
 
 ```python
 """Characterization tests for `nt strategies`."""
@@ -948,7 +950,7 @@ def test_strategies_does_not_list_backtest_demo(cli_runner, nt_app):
     assert "backtest_demo" not in result.output
 ```
 
-- [ ] **Step 3: Run and confirm pass**
+- [x] **Step 3: Run and confirm pass**
 
 ```bash
 cd nautilus && uv run pytest tests/test_cli_strategies.py -v
@@ -956,7 +958,7 @@ cd nautilus && uv run pytest tests/test_cli_strategies.py -v
 
 Expected: 4 PASSED.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add nautilus/tests/test_cli_strategies.py
@@ -968,7 +970,7 @@ git commit -m "test: characterization tests for `nt strategies` listing"
 **Files:**
 - Create: `nautilus/tests/test_live_runner.py`
 
-- [ ] **Step 1: Write tests — build_live_config shape + API-key guard + TradingNode factories**
+- [x] **Step 1: Write tests — build_live_config shape + API-key guard + TradingNode factories**
 
 ```python
 """Characterization tests for nautilus_trading.live.runner."""
@@ -1083,7 +1085,7 @@ def test_run_live_builds_node_without_blocking(monkeypatch):
     assert kinds[:3] == ["add_data", "add_exec", "build"]
 ```
 
-- [ ] **Step 2: Run and confirm pass**
+- [x] **Step 2: Run and confirm pass**
 
 ```bash
 cd nautilus && uv run pytest tests/test_live_runner.py -v
@@ -1091,7 +1093,7 @@ cd nautilus && uv run pytest tests/test_live_runner.py -v
 
 Expected: 4 PASSED. If `test_run_live_builds_node_without_blocking` fails because `run_live` currently calls `node.run()` via a different path, adjust the recorder so `run()` returns normally and assert post-build via side effects — keep it real, no `unittest.mock.Mock`.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add nautilus/tests/test_live_runner.py
@@ -1103,7 +1105,7 @@ git commit -m "test: characterization tests for live.runner (config shape, key g
 **Files:**
 - Create: `nautilus/tests/test_make_targets.py`
 
-- [ ] **Step 1: Write the smoke test — invoke the Typer command, not the shell**
+- [x] **Step 1: Write the smoke test — invoke the Typer command, not the shell**
 
 ```python
 """End-to-end smoke tests that exercise the `make backtest-crypto` and `make live` paths.
@@ -1175,7 +1177,7 @@ def test_make_live_dry_run(cli_runner, nt_app, monkeypatch):
     assert captured["strategy_config"]["grid_levels"] == 10
 ```
 
-- [ ] **Step 2: Run and confirm pass**
+- [x] **Step 2: Run and confirm pass**
 
 ```bash
 cd nautilus && uv run pytest tests/test_make_targets.py -v
@@ -1183,7 +1185,7 @@ cd nautilus && uv run pytest tests/test_make_targets.py -v
 
 Expected: 2 PASSED.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add nautilus/tests/test_make_targets.py
@@ -1196,7 +1198,7 @@ git commit -m "test: end-to-end smoke for make backtest-crypto and make live pat
 - Create: `nautilus/tests/smoke/__init__.py`
 - Create: `nautilus/tests/smoke/test_binance_testnet.py`
 
-- [ ] **Step 1: Write the opt-in test**
+- [x] **Step 1: Write the opt-in test**
 
 ```python
 """Opt-in Binance testnet smoke test for sub-project A.
@@ -1253,7 +1255,7 @@ def test_live_grid_bot_testnet_builds_successfully():
     node.dispose()
 ```
 
-- [ ] **Step 2: Run it (it will skip if keys absent)**
+- [x] **Step 2: Run it (it will skip if keys absent)**
 
 ```bash
 cd nautilus && uv run pytest tests/smoke/test_binance_testnet.py -v
@@ -1261,7 +1263,7 @@ cd nautilus && uv run pytest tests/smoke/test_binance_testnet.py -v
 
 Expected without keys: `1 skipped`. With keys set, `1 passed` in ~5-10s.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add nautilus/tests/smoke/__init__.py nautilus/tests/smoke/test_binance_testnet.py
@@ -1273,7 +1275,7 @@ git commit -m "test: opt-in Binance testnet smoke (skipped unless BINANCE_TESTNE
 **Files:**
 - Modify: `nautilus/pyproject.toml` — add coverage threshold
 
-- [ ] **Step 1: Run coverage against the modules in scope**
+- [x] **Step 1: Run coverage against the modules in scope**
 
 ```bash
 cd nautilus && uv run pytest --cov=nautilus_trading.cli --cov=nautilus_trading.backtest --cov=nautilus_trading.live --cov=nautilus_trading.data --cov-report=term-missing tests/ -q 2>&1 | tail -30
@@ -1281,7 +1283,7 @@ cd nautilus && uv run pytest --cov=nautilus_trading.cli --cov=nautilus_trading.b
 
 Expected: overall coverage ≥70%. If any of `cli.live`, `cli.strategies`, `live.runner`, `data.providers`, `data.download`, `backtest.runner` are below 70%, add focused tests for the missing lines before proceeding.
 
-- [ ] **Step 2: Add a coverage floor to pyproject so future PRs cannot regress**
+- [x] **Step 2: Add a coverage floor to pyproject so future PRs cannot regress**
 
 Edit `nautilus/pyproject.toml` — inside `[tool.pytest.ini_options]` `addopts`, append coverage invocation:
 
@@ -1319,7 +1321,7 @@ exclude_lines = [
 
 The `fail_under = 70` line is the only substantive addition. We deliberately do **not** add `--cov` to `addopts` — that keeps `make test` fast; CI runs coverage as a separate step.
 
-- [ ] **Step 3: Add a `make coverage` target (if not present)**
+- [x] **Step 3: Add a `make coverage` target (if not present)**
 
 Edit `Makefile`, add near the `test` target:
 
@@ -1336,7 +1338,7 @@ coverage:
 		tests/
 ```
 
-- [ ] **Step 4: Run `make coverage`**
+- [x] **Step 4: Run `make coverage`**
 
 ```bash
 make coverage 2>&1 | tail -30
@@ -1344,7 +1346,7 @@ make coverage 2>&1 | tail -30
 
 Expected: `Required test coverage of 70% reached. Total coverage: XX.XX%`.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add nautilus/pyproject.toml Makefile
@@ -1353,7 +1355,7 @@ git commit -m "ci: enforce 70% coverage floor on core modules via fail_under and
 
 ### Task 1.13 — Open the PR
 
-- [ ] **Step 1: Push and open**
+- [x] **Step 1: Push and open**
 
 ```bash
 git push -u origin subproject-a/pr1-test-harness
@@ -1951,7 +1953,7 @@ gh pr create --title "PR 4 — Split kronos/backtest.py into pure builders + thi
 - Create: `nautilus/src/nautilus_trading/cli/_strategy_configs.py`
 - Create: `nautilus/tests/test_strategy_configs.py`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 """Tests for the cli._strategy_configs registry."""
@@ -2003,7 +2005,7 @@ def test_grid_bot_builder_raises_when_prices_missing():
         })
 ```
 
-- [ ] **Step 2: Run and confirm failure**
+- [x] **Step 2: Run and confirm failure**
 
 ```bash
 cd nautilus && uv run pytest tests/test_strategy_configs.py -v
@@ -2011,7 +2013,7 @@ cd nautilus && uv run pytest tests/test_strategy_configs.py -v
 
 Expected: 3 FAILED.
 
-- [ ] **Step 3: Create `cli/_strategy_configs.py` with Protocol + grid builder**
+- [x] **Step 3: Create `cli/_strategy_configs.py` with Protocol + grid builder**
 
 ```python
 """Protocol-based strategy config builders.
@@ -2053,7 +2055,7 @@ STRATEGY_BUILDERS: dict[str, StrategyConfigBuilder] = {
 }
 ```
 
-- [ ] **Step 4: Run and confirm pass**
+- [x] **Step 4: Run and confirm pass**
 
 ```bash
 cd nautilus && uv run pytest tests/test_strategy_configs.py -v
@@ -2061,7 +2063,7 @@ cd nautilus && uv run pytest tests/test_strategy_configs.py -v
 
 Expected: 3 PASSED.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add nautilus/src/nautilus_trading/cli/_strategy_configs.py nautilus/tests/test_strategy_configs.py
@@ -2074,7 +2076,7 @@ git commit -m "feat: StrategyConfigBuilder Protocol + GridBotConfigBuilder"
 - Modify: `nautilus/src/nautilus_trading/cli/_strategy_configs.py`
 - Modify: `nautilus/tests/test_strategy_configs.py`
 
-- [ ] **Step 1: Append failing tests for the four remaining builders**
+- [x] **Step 1: Append failing tests for the four remaining builders**
 
 ```python
 def test_dca_bot_builder():
@@ -2154,11 +2156,11 @@ def test_hybrid_sma_builder_omits_trade_size_and_decimalizes():
     assert isinstance(out["stop_fast"], str)
 ```
 
-- [ ] **Step 2: Run and confirm failure**
+- [x] **Step 2: Run and confirm failure**
 
 Expected: 5 FAILED — classes don't exist.
 
-- [ ] **Step 3: Implement the four builders and wire them into `STRATEGY_BUILDERS`**
+- [x] **Step 3: Implement the four builders and wire them into `STRATEGY_BUILDERS`**
 
 Append to `nautilus/src/nautilus_trading/cli/_strategy_configs.py`:
 
@@ -2224,7 +2226,7 @@ STRATEGY_BUILDERS = {
 }
 ```
 
-- [ ] **Step 4: Run and confirm all builder tests pass**
+- [x] **Step 4: Run and confirm all builder tests pass**
 
 ```bash
 cd nautilus && uv run pytest tests/test_strategy_configs.py -v
@@ -2232,7 +2234,7 @@ cd nautilus && uv run pytest tests/test_strategy_configs.py -v
 
 Expected: 8 PASSED total.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add nautilus/src/nautilus_trading/cli/_strategy_configs.py nautilus/tests/test_strategy_configs.py
@@ -2244,7 +2246,7 @@ git commit -m "feat: DCA/EMA/TimesFM/HybridSMA config builders + STRATEGY_BUILDE
 **Files:**
 - Modify: `nautilus/src/nautilus_trading/cli/live.py`
 
-- [ ] **Step 1: Replace the per-strategy `if module_name == …` block**
+- [x] **Step 1: Replace the per-strategy `if module_name == …` block**
 
 In `cli/live.py`, inside the `live()` function, replace the existing block (from `# Build strategy config dict from CLI args` through the end of the `elif module_name == "hybrid_sma_r10":` branch) with:
 
@@ -2283,7 +2285,7 @@ else:
         raise typer.Exit(1) from exc
 ```
 
-- [ ] **Step 2: Run PR 1's cli.live characterization tests — they must pass byte-for-byte**
+- [x] **Step 2: Run PR 1's cli.live characterization tests — they must pass byte-for-byte**
 
 ```bash
 cd nautilus && uv run pytest tests/test_cli_live.py -v
@@ -2291,7 +2293,7 @@ cd nautilus && uv run pytest tests/test_cli_live.py -v
 
 Expected: all 6 PASSED. Any mismatch means the new builder output drifts from the old branches — fix the builder, not the test.
 
-- [ ] **Step 3: Run the full suite**
+- [x] **Step 3: Run the full suite**
 
 ```bash
 cd nautilus && uv run pytest -q 2>&1 | tail -10
@@ -2299,7 +2301,7 @@ cd nautilus && uv run pytest -q 2>&1 | tail -10
 
 Expected: green.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add nautilus/src/nautilus_trading/cli/live.py
@@ -2311,7 +2313,7 @@ git commit -m "refactor: replace per-strategy branches in cli/live.py with STRAT
 **Files:**
 - Modify: `nautilus/src/nautilus_trading/backtest/runner.py`
 
-- [ ] **Step 1: Replace the `if "ema_cross" in strategy_path:` block**
+- [x] **Step 1: Replace the `if "ema_cross" in strategy_path:` block**
 
 Replace:
 
@@ -2352,7 +2354,7 @@ if builder is not None:
 
 If a builder now raises because optional fields are required (e.g. `GridBotConfigBuilder` needs prices), the backtest path should also fail loudly — that's correct behavior; the caller must pass overrides via `--strategy-config-override`. Preserve the existing `strategy_config_overrides` merge immediately after the builder dispatch.
 
-- [ ] **Step 2: Run the backtest characterization tests**
+- [x] **Step 2: Run the backtest characterization tests**
 
 ```bash
 cd nautilus && uv run pytest tests/test_backtest_runner.py -v
@@ -2360,14 +2362,14 @@ cd nautilus && uv run pytest tests/test_backtest_runner.py -v
 
 Expected: all 8 PASSED. The non-EMA branch test covers the `if builder is None` fallthrough; the EMA branch covers the registered case.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add nautilus/src/nautilus_trading/backtest/runner.py
 git commit -m "refactor: route build_backtest_config through STRATEGY_BUILDERS for EMA params"
 ```
 
-- [ ] **Step 4: Push and open PR**
+- [x] **Step 4: Push and open PR**
 
 ```bash
 git push -u origin subproject-a/pr5-strategy-registry
@@ -2388,7 +2390,7 @@ gh pr create --title "PR 5 — StrategyConfigBuilder Protocol + STRATEGY_BUILDER
 - Create: `nautilus/src/nautilus_trading/backtest/runner_base.py`
 - Create: `nautilus/tests/test_runner_base.py`
 
-- [ ] **Step 1: Write the failing contract tests**
+- [x] **Step 1: Write the failing contract tests**
 
 ```python
 """Tests for the BacktestRunner abstract base."""
@@ -2435,7 +2437,7 @@ def test_concrete_subclass_runs():
     assert r.run(engine) == {"ok": True, "engine": {"data": [{"built": True}]}}
 ```
 
-- [ ] **Step 2: Run and confirm failure**
+- [x] **Step 2: Run and confirm failure**
 
 ```bash
 cd nautilus && uv run pytest tests/test_runner_base.py -v
@@ -2443,7 +2445,7 @@ cd nautilus && uv run pytest tests/test_runner_base.py -v
 
 Expected: 3 FAILED.
 
-- [ ] **Step 3: Implement the ABC**
+- [x] **Step 3: Implement the ABC**
 
 ```python
 """BacktestRunner abstract base — unifies the EMA and Kronos runner code paths."""
@@ -2483,7 +2485,7 @@ class BacktestRunner(ABC):
         """Pretty-print results."""
 ```
 
-- [ ] **Step 4: Run and confirm pass**
+- [x] **Step 4: Run and confirm pass**
 
 ```bash
 cd nautilus && uv run pytest tests/test_runner_base.py -v
@@ -2491,7 +2493,7 @@ cd nautilus && uv run pytest tests/test_runner_base.py -v
 
 Expected: 3 PASSED.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add nautilus/src/nautilus_trading/backtest/runner_base.py nautilus/tests/test_runner_base.py
@@ -2503,7 +2505,7 @@ git commit -m "feat: BacktestRunner ABC with build_config/add_data/run/print_res
 **Files:**
 - Modify: `strategies/crypto/kronos/backtest.py`
 
-- [ ] **Step 1: Replace the `main()` function with a `KronosBacktestRunner(BacktestRunner)` subclass**
+- [x] **Step 1: Replace the `main()` function with a `KronosBacktestRunner(BacktestRunner)` subclass**
 
 ```python
 """Kronos integration backtest runner (BacktestRunner subclass).
@@ -2665,7 +2667,7 @@ def test_main_calls_lifecycle_in_order(monkeypatch):
     assert events == ["build", "add_data", "run", ("print", "results")]
 ```
 
-- [ ] **Step 2: Run the kronos + runner-base tests**
+- [x] **Step 2: Run the kronos + runner-base tests**
 
 ```bash
 cd nautilus && uv run pytest tests/test_runner_base.py tests/test_kronos_strategy.py tests/test_kronos_backtest_config.py -v
@@ -2673,7 +2675,7 @@ cd nautilus && uv run pytest tests/test_runner_base.py tests/test_kronos_strateg
 
 Expected: all PASSED.
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add strategies/crypto/kronos/backtest.py nautilus/src/nautilus_trading/backtest/runner_base.py nautilus/tests/test_runner_base.py
@@ -2685,7 +2687,7 @@ git commit -m "refactor: migrate kronos/backtest.py onto BacktestRunner ABC"
 **Files:**
 - Modify: `nautilus/src/nautilus_trading/backtest/runner.py`
 
-- [ ] **Step 1: Decide whether to migrate now or defer**
+- [x] **Step 1: Decide whether to migrate now or defer**
 
 `backtest/runner.py` exposes stateless functions (`build_backtest_config`, `run_backtest`, `print_results`) — not a class. Migrating to the ABC adds an `EMABacktestRunner` class whose methods delegate to the functions. If the PR budget is tight, **skip this task** and record it in the PR description as a known follow-up; the ABC is already earning its keep via kronos.
 
@@ -2715,7 +2717,7 @@ class EMABacktestRunner(BacktestRunner):
         print_results(results)
 ```
 
-- [ ] **Step 2: Add a smoke test**
+- [x] **Step 2: Add a smoke test**
 
 ```python
 def test_ema_backtest_runner_matches_function_output(crypto_catalog_path):
@@ -2741,7 +2743,7 @@ def test_ema_backtest_runner_matches_function_output(crypto_catalog_path):
     assert runner.build_config() == build_backtest_config(catalog, **kwargs)
 ```
 
-- [ ] **Step 3: Run + commit**
+- [x] **Step 3: Run + commit**
 
 ```bash
 cd nautilus && uv run pytest tests/test_backtest_runner.py -v
@@ -2749,7 +2751,7 @@ git add nautilus/src/nautilus_trading/backtest/runner.py nautilus/tests/test_bac
 git commit -m "refactor: add EMABacktestRunner wrapper for BacktestRunner-ABC parity"
 ```
 
-- [ ] **Step 4: Push and open PR**
+- [x] **Step 4: Push and open PR**
 
 ```bash
 git push -u origin subproject-a/pr6-runner-base
@@ -2770,7 +2772,7 @@ gh pr create --title "PR 6 — BacktestRunner ABC + kronos migration" --body "Un
 - Read: `strategies/crypto/timesfm_grid.py` (full file)
 - Read: `strategies/crypto/grid_bot.py` (to detect duplication)
 
-- [ ] **Step 1: Enumerate candidate pure functions**
+- [x] **Step 1: Enumerate candidate pure functions**
 
 ```bash
 cd nautilus && uv run python - <<'PY'
@@ -2788,7 +2790,7 @@ PY
 
 Expected output: 3–5 module-level functions (grid-level spacing, price bucketing, calibration gate math, Half-Kelly sizing). Write them down — they're the extraction targets.
 
-- [ ] **Step 2: Check `grid_bot.py` for the same functions**
+- [x] **Step 2: Check `grid_bot.py` for the same functions**
 
 ```bash
 grep -n "def " strategies/crypto/grid_bot.py
@@ -2802,7 +2804,7 @@ Flag any function whose name matches the `_grid_math` candidates — if present,
 - Create: `strategies/crypto/_grid_math.py`
 - Create: `nautilus/tests/test_grid_math.py`
 
-- [ ] **Step 1: Write failing tests for each extracted function**
+- [x] **Step 1: Write failing tests for each extracted function**
 
 Template (fill in the actual function names from Task 7.1):
 
@@ -2860,7 +2862,7 @@ def test_calibration_coverage_within_bounds():
 
 Match the function names and signatures to the real ones you identified in Task 7.1. The four tests above are illustrative — replace with the actual set.
 
-- [ ] **Step 2: Run and confirm failure**
+- [x] **Step 2: Run and confirm failure**
 
 ```bash
 cd nautilus && uv run pytest tests/test_grid_math.py -v
@@ -2868,7 +2870,7 @@ cd nautilus && uv run pytest tests/test_grid_math.py -v
 
 Expected: all FAILED — module `strategies.crypto._grid_math` not found.
 
-- [ ] **Step 3: Create `strategies/crypto/_grid_math.py` by copy-paste from `timesfm_grid.py`**
+- [x] **Step 3: Create `strategies/crypto/_grid_math.py` by copy-paste from `timesfm_grid.py`**
 
 Copy each identified function verbatim into `_grid_math.py`. Keep the same signatures, return types, and docstrings. Do not mutate behavior — this is a code move, not a rewrite. Example header:
 
@@ -2896,7 +2898,7 @@ def compute_grid_levels(*, upper: Decimal, lower: Decimal, n_levels: int) -> lis
 
 Replace each `raise NotImplementedError` with the actual body from the source.
 
-- [ ] **Step 4: Run and confirm pass**
+- [x] **Step 4: Run and confirm pass**
 
 ```bash
 cd nautilus && uv run pytest tests/test_grid_math.py -v
@@ -2904,7 +2906,7 @@ cd nautilus && uv run pytest tests/test_grid_math.py -v
 
 Expected: all PASSED.
 
-- [ ] **Step 5: Commit the helper + tests (before touching callers)**
+- [x] **Step 5: Commit the helper + tests (before touching callers)**
 
 ```bash
 git add strategies/crypto/_grid_math.py nautilus/tests/test_grid_math.py
@@ -2916,11 +2918,11 @@ git commit -m "feat: strategies/crypto/_grid_math.py with pure grid helpers + te
 **Files:**
 - Modify: `strategies/crypto/timesfm_grid.py`
 
-- [ ] **Step 1: Remove the duplicated function definitions**
+- [x] **Step 1: Remove the duplicated function definitions**
 
 In `timesfm_grid.py`, delete the function bodies that you just copied into `_grid_math.py`.
 
-- [ ] **Step 2: Import from `_grid_math`**
+- [x] **Step 2: Import from `_grid_math`**
 
 At the top of `timesfm_grid.py`:
 
@@ -2935,7 +2937,7 @@ from strategies.crypto._grid_math import (
 
 (Match the actual imports to what you extracted.)
 
-- [ ] **Step 3: Verify the existing `test_timesfm_grid.py` still passes**
+- [x] **Step 3: Verify the existing `test_timesfm_grid.py` still passes**
 
 ```bash
 cd nautilus && uv run pytest tests/test_timesfm_grid.py -v
@@ -2943,7 +2945,7 @@ cd nautilus && uv run pytest tests/test_timesfm_grid.py -v
 
 Expected: all 50 PASSED.
 
-- [ ] **Step 4: Verify LOC target**
+- [x] **Step 4: Verify LOC target**
 
 ```bash
 wc -l strategies/crypto/timesfm_grid.py
@@ -2951,7 +2953,7 @@ wc -l strategies/crypto/timesfm_grid.py
 
 Record `wc -l`. Expected range: ~515-525 after lifting the 4 helpers (538 baseline minus ~15-20 LOC). The original `<400` target was aspirational; achieving it would require structural changes beyond PR 7's scope and is deferred to a future LOC-reduction task if/when a clean extraction seam emerges.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add strategies/crypto/timesfm_grid.py
@@ -2963,11 +2965,11 @@ git commit -m "refactor: timesfm_grid.py imports pure grid math from _grid_math 
 **Files:**
 - Modify (only if duplication found): `strategies/crypto/grid_bot.py`
 
-- [ ] **Step 1: Check for duplication**
+- [x] **Step 1: Check for duplication**
 
 If Task 7.1 step 2 identified any overlapping function names in `grid_bot.py`, replace those with imports from `_grid_math`. Otherwise skip to the PR open step.
 
-- [ ] **Step 2: Apply the replacement**
+- [x] **Step 2: Apply the replacement**
 
 ```python
 # At top of grid_bot.py:
@@ -2976,7 +2978,7 @@ from strategies.crypto._grid_math import compute_grid_levels  # example
 
 Remove the duplicated body from `grid_bot.py`.
 
-- [ ] **Step 3: Run `test_grid_bot.py`**
+- [x] **Step 3: Run `test_grid_bot.py`**
 
 ```bash
 cd nautilus && uv run pytest tests/test_grid_bot.py -v
@@ -2984,14 +2986,14 @@ cd nautilus && uv run pytest tests/test_grid_bot.py -v
 
 Expected: all 18 PASSED.
 
-- [ ] **Step 4: Commit (only if changes made)**
+- [x] **Step 4: Commit (only if changes made)**
 
 ```bash
 git add strategies/crypto/grid_bot.py
 git commit -m "refactor: grid_bot.py consumes shared grid math from _grid_math"
 ```
 
-- [ ] **Step 5: Push and open PR**
+- [x] **Step 5: Push and open PR**
 
 ```bash
 git push -u origin subproject-a/pr7-grid-math
@@ -3011,7 +3013,7 @@ gh pr create --title "PR 7 — Extract strategies/crypto/_grid_math.py" --body "
 **Files:**
 - Modify: `nautilus/src/nautilus_trading/cli/live.py`
 
-- [ ] **Step 1: Add a failing test that asserts the module-level symbol is bound**
+- [x] **Step 1: Add a failing test that asserts the module-level symbol is bound**
 
 Append to `nautilus/tests/test_cli_live.py`:
 
@@ -3031,7 +3033,7 @@ def test_cli_live_module_imports_build_live_config_at_module_level():
     assert callable(live_mod.build_live_config)
 ```
 
-- [ ] **Step 2: Run and confirm failure**
+- [x] **Step 2: Run and confirm failure**
 
 ```bash
 cd nautilus && uv run pytest tests/test_cli_live.py::test_cli_live_module_imports_run_live_at_module_level -v
@@ -3039,7 +3041,7 @@ cd nautilus && uv run pytest tests/test_cli_live.py::test_cli_live_module_import
 
 Expected: FAIL — the import is currently inside the `live()` function body.
 
-- [ ] **Step 3: Move the import to module scope**
+- [x] **Step 3: Move the import to module scope**
 
 In `nautilus/src/nautilus_trading/cli/live.py`:
 
@@ -3050,7 +3052,7 @@ In `nautilus/src/nautilus_trading/cli/live.py`:
 from nautilus_trading.live.runner import build_live_config, run_live
 ```
 
-- [ ] **Step 4: Re-run pytest collection to confirm it's still <5s**
+- [x] **Step 4: Re-run pytest collection to confirm it's still <5s**
 
 ```bash
 cd nautilus && time uv run pytest --collect-only -q 2>&1 | tail -5
@@ -3058,7 +3060,7 @@ cd nautilus && time uv run pytest --collect-only -q 2>&1 | tail -5
 
 Expected: `XXX tests collected in Y.YYs` where `Y.YY < 5.00`. If collection regresses, revert step 3 and flag to team-lead — the dynamic import was load-bearing after all.
 
-- [ ] **Step 5: Run the full suite**
+- [x] **Step 5: Run the full suite**
 
 ```bash
 cd nautilus && uv run pytest -q 2>&1 | tail -10
@@ -3066,14 +3068,14 @@ cd nautilus && uv run pytest -q 2>&1 | tail -10
 
 Expected: green.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add nautilus/src/nautilus_trading/cli/live.py nautilus/tests/test_cli_live.py
 git commit -m "refactor: resolve cli/live.py dynamic import of live.runner to static module-level"
 ```
 
-- [ ] **Step 7: Push and open PR**
+- [x] **Step 7: Push and open PR**
 
 ```bash
 git push -u origin subproject-a/pr8-static-import
