@@ -1,7 +1,9 @@
 name: nautilus-trading
 version: 0.1.0
 description: NautilusTrader algorithmic-trading project — publishable APM plugin for the `nt` CLI plus consumer dependencies.
-author: cajias
+author:
+  name: cajias
+  url: https://github.com/cajias/nautilus-trading
 dependencies:
   apm:
   - wshobson/agents/plugins/quantitative-trading

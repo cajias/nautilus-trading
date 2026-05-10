@@ -9,7 +9,7 @@
 # Strategy module path (relative to strategies/), e.g. forex.ema_cross
 STRATEGY ?= forex.ema_cross
 
-.PHONY: help install install-kronos test test-unit test-kronos lint lint-fix validate backtest backtest-crypto backtest-kronos smoke-paper-order strategies jupyter clean
+.PHONY: help install install-kronos test test-unit test-kronos lint lint-fix validate backtest backtest-crypto backtest-kronos smoke-paper-order strategies jupyter clean apm-install apm-validate apm-publish
 
 # Default target
 help:
@@ -50,6 +50,11 @@ help:
 	@echo ""
 	@echo "Cleanup:"
 	@echo "  make clean             - Remove test artifacts and caches"
+	@echo ""
+	@echo "APM (plugin distribution):"
+	@echo "  make apm-install       - Install/update APM dependencies"
+	@echo "  make apm-validate      - Validate apm.yml schema (dry-run)"
+	@echo "  make apm-publish       - Build distributable plugin bundle"
 
 # Install all runtime deps + dev tooling.
 # Every shipped strategy's runtime deps (pandas/torch/timesfm/etc.) are base
@@ -191,3 +196,12 @@ clean:
 	find . -type f -name ".coverage" -delete
 	rm -rf catalog/
 	@echo "Clean complete."
+
+apm-install:    ## Install/update APM dependencies declared in apm.yml
+	apm install
+
+apm-validate:   ## Validate apm.yml schema (dry-run; no writes)
+	apm pack --dry-run
+
+apm-publish:    ## Build distributable plugin bundle to build/
+	apm pack
