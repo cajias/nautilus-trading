@@ -1,0 +1,36 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/rc/Projects/workspace/nautilus-trading/.codex/hooks/pre-guard-writes.sh'",
+            "timeout": 5,
+            "statusMessage": "Checking write target…"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/rc/Projects/workspace/nautilus-trading/.codex/hooks/post-format-lint.sh'",
+            "timeout": 30,
+            "statusMessage": "ruff format + fix…"
+          },
+          {
+            "type": "command",
+            "command": "'/Users/rc/Projects/workspace/nautilus-trading/.codex/hooks/post-typecheck.sh'",
+            "timeout": 60,
+            "statusMessage": "mypy type-check…"
+          }
+        ]
+      }
+    ]
+  }
+}

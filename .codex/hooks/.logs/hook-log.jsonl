@@ -1,0 +1,44 @@
+{"ts":"2026-06-02T10:41:32.991Z","hook":"session-init","projectRoot":"/Users/rc/Projects/workspace/nautilus-trading","gitBranch":"main"}
+{"ts":"2026-06-02T10:41:33.816Z","hook":"dev-rules-reminder","action":"inject","iterationCount":0}
+{"ts":"2026-06-02T10:41:33.869Z","hook":"iteration-context","action":"skip","iterationCount":1}
+{"ts":"2026-06-03T21:27:29.479Z","hook":"stop-notify","projectName":"nautilus-trading","duration":"unknown","iterations":0}
+{"ts":"2026-07-19T10:40:42.967Z","hook":"session-init","projectRoot":"/Users/rc/Projects/workspace/nautilus-trading","gitBranch":"main"}
+{"ts":"2026-07-19T10:40:44.442Z","hook":"stop-notify","projectName":"nautilus-trading","duration":"0m 1s","iterations":0}
+{"ts":"2026-07-19T10:40:44.716Z","hook":"session-init","projectRoot":"/Users/rc/Projects/workspace/nautilus-trading","gitBranch":"main"}
+{"ts":"2026-07-19T10:56:58.547Z","hook":"dev-rules-reminder","action":"inject","iterationCount":0}
+{"ts":"2026-07-19T10:56:58.548Z","hook":"iteration-context","action":"skip","iterationCount":1}
+{"ts":"2026-07-19T10:57:41.834Z","hook":"session-init","projectRoot":"/Users/rc/Projects/workspace/nautilus-trading","gitBranch":"main"}
+{"ts":"2026-07-19T10:57:56.099Z","hook":"stop-notify","projectName":"nautilus-trading","duration":"0m 14s","iterations":0}
+{"ts":"2026-07-19T10:59:20.706Z","hook":"subagent-context","action":"skip","reason":"no-active-tsv"}
+{"ts":"2026-07-19T11:01:41.312Z","hook":"privacy-block","action":"warn","tool":"Bash","pattern":"secret"}
+{"ts":"2026-07-19T11:03:33.750Z","hook":"subagent-context","action":"skip","reason":"no-active-tsv"}
+{"ts":"2026-07-19T11:22:53.585Z","hook":"stop-notify","projectName":"nautilus-trading","duration":"42m 8s","iterations":0}
+{"ts":"2026-07-19T11:24:31.108Z","hook":"session-init","projectRoot":"/Users/rc/Projects/workspace/nautilus-trading","gitBranch":"main"}
+{"ts":"2026-07-19T11:24:32.232Z","hook":"stop-notify","projectName":"nautilus-trading","duration":"0m 1s","iterations":0}
+{"ts":"2026-07-19T11:24:33.018Z","hook":"session-init","projectRoot":"/Users/rc/Projects/workspace/nautilus-trading","gitBranch":"main"}
+{"ts":"2026-07-19T11:25:48.576Z","hook":"dev-rules-reminder","action":"inject","iterationCount":0}
+{"ts":"2026-07-19T11:25:48.579Z","hook":"iteration-context","action":"skip","iterationCount":1}
+{"ts":"2026-07-19T11:26:22.073Z","hook":"subagent-context","action":"skip","reason":"no-active-tsv"}
+{"ts":"2026-07-19T11:27:43.533Z","hook":"privacy-block","action":"warn","tool":"Bash","pattern":"secret"}
+{"ts":"2026-07-19T11:53:14.693Z","hook":"stop-notify","projectName":"nautilus-trading","duration":"28m 41s","iterations":0}
+{"ts":"2026-07-19T13:34:09.416Z","hook":"session-init","projectRoot":"/Users/rc/Projects/workspace/nautilus-trading","gitBranch":"main"}
+{"ts":"2026-07-19T13:34:10.723Z","hook":"stop-notify","projectName":"nautilus-trading","duration":"0m 1s","iterations":0}
+{"ts":"2026-07-19T13:34:10.893Z","hook":"session-init","projectRoot":"/Users/rc/Projects/workspace/nautilus-trading","gitBranch":"main"}
+{"ts":"2026-07-19T14:39:50.635Z","hook":"stop-notify","projectName":"nautilus-trading","duration":"1h 5m","iterations":0}
+{"ts":"2026-07-19T14:39:57.713Z","hook":"session-init","projectRoot":"/Users/rc/Projects/workspace/nautilus-trading","gitBranch":"main"}
+{"ts":"2026-07-19T15:00:20.409Z","hook":"stop-notify","projectName":"nautilus-trading","duration":"20m 22s","iterations":0}
+{"ts":"2026-07-19T15:24:40.644Z","hook":"session-init","projectRoot":"/Users/rc/Projects/workspace/nautilus-trading","gitBranch":"main"}
+{"ts":"2026-07-19T15:24:41.507Z","hook":"stop-notify","projectName":"nautilus-trading","duration":"0m 0s","iterations":0}
+{"ts":"2026-07-19T15:24:41.539Z","hook":"session-init","projectRoot":"/Users/rc/Projects/workspace/nautilus-trading","gitBranch":"main"}
+{"ts":"2026-07-19T17:08:36.342Z","hook":"stop-notify","projectName":"nautilus-trading","duration":"1h 43m","iterations":0}
+{"ts":"2026-07-19T17:13:27.246Z","hook":"session-init","projectRoot":"/Users/rc/Projects/workspace/nautilus-trading","gitBranch":"main"}
+{"ts":"2026-07-19T17:30:36.256Z","hook":"stop-notify","projectName":"nautilus-trading","duration":"17m 9s","iterations":0}
+{"ts":"2026-07-20T07:19:50.091Z","hook":"session-init","projectRoot":"/Users/rc/Projects/workspace/nautilus-trading","gitBranch":"main"}
+{"ts":"2026-07-20T07:19:50.794Z","hook":"stop-notify","projectName":"nautilus-trading","duration":"0m 0s","iterations":0}
+{"ts":"2026-07-20T07:19:51.204Z","hook":"session-init","projectRoot":"/Users/rc/Projects/workspace/nautilus-trading","gitBranch":"main"}
+{"ts":"2026-07-20T07:20:09.157Z","hook":"iteration-context","action":"skip","iterationCount":1}
+{"ts":"2026-07-20T07:20:53.112Z","hook":"subagent-context","action":"skip","reason":"no-active-tsv"}
+{"ts":"2026-07-20T07:27:38.902Z","hook":"subagent-context","action":"skip","reason":"no-active-tsv"}
+{"ts":"2026-07-20T07:41:40.251Z","hook":"privacy-block","action":"warn","tool":"Bash","pattern":".env"}
+{"ts":"2026-07-20T07:56:41.853Z","hook":"subagent-context","action":"skip","reason":"no-active-tsv"}
+{"ts":"2026-07-20T08:14:09.737Z","hook":"stop-notify","projectName":"nautilus-trading","duration":"54m 18s","iterations":0}
